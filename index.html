@@ -1,0 +1,3122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>جواهرفروش و مرد نوازنده | بازی آموزشی سه‌بعدی</title>
+
+  <style>
+    /* =========================================================
+       استایل‌های کاملاً داخلی (۱۰۰٪ بدون نیاز به اینترنت و فیلترشکن)
+       تم ایرانی فیروزه‌ای، طلایی و مرواریدی
+       ========================================================= */
+    :root {
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-500: #14b8a6;
+      --teal-600: #0d9488;
+      --teal-700: #0f766e;
+      --teal-800: #115e59;
+      --teal-900: #134e4a;
+      --gold-50: #fffbeb;
+      --gold-100: #fef3c7;
+      --gold-200: #fde68a;
+      --gold-300: #fcd34d;
+      --gold-400: #fbbf24;
+      --gold-500: #f59e0b;
+      --gold-600: #d97706;
+      --gold-700: #b45309;
+      --gold-900: #78350f;
+      --gold-950: #451a03;
+      --emerald-50: #ecfdf5;
+      --emerald-100: #d1fae5;
+      --emerald-300: #6ee7b7;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-800: #065f46;
+      --emerald-900: #064e3b;
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-200: #fecdd3;
+      --rose-300: #fda4af;
+      --rose-500: #f43f5e;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+      --rose-900: #881337;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #ccfbf1 0%, #fef3c7 45%, #fde68a 100%);
+      color: var(--teal-900);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.8s ease-in-out infinite;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .game-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 5px 0 rgba(19, 78, 74, 0.28);
+    }
+    .game-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(19, 78, 74, 0.28);
+    }
+
+    /* دکمه ثابت صدا در بالای صفحات غیرسه‌بعدی */
+    .floating-music-btn {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 35;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--gold-400);
+      box-shadow: 0 6px 16px rgba(19, 78, 74, 0.18);
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* کارت داستان با حاشیه طلایی و فیروزه‌ای */
+    .storybook-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf5 100%);
+      border: 4px solid var(--teal-600);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(19, 78, 74, 0.24), inset 0 0 0 3px var(--gold-200);
+    }
+
+    .screen-page {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 16px;
+    }
+
+    .screen-center {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .container-sm {
+      width: 100%;
+      max-width: 445px;
+      margin: auto;
+    }
+
+    /* ==================== صفحه ثبت‌نام ==================== */
+    .hero-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #14b8a6, #0f766e, #d97706);
+      border: 4px solid #ffffff;
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.28);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--teal-900);
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-700);
+      margin-top: 4px;
+    }
+
+    .card-white {
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--teal-200);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 14px 32px rgba(19, 78, 74, 0.14);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .card-head h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--teal-800);
+    }
+
+    .badge-pill {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--teal-50);
+      color: var(--teal-800);
+      border: 1px solid var(--teal-200);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-900);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--teal-900);
+      background: #f0fdfa;
+      border: 2px solid var(--teal-200);
+      border-radius: 15px;
+      padding: 11px 14px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--teal-600);
+      background: #ffffff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 390px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .error-box {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rose-600);
+      background: var(--rose-50);
+      border: 1px solid var(--rose-200);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: linear-gradient(270deg, var(--teal-600), var(--teal-500));
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-gold {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: linear-gradient(270deg, var(--gold-600), var(--gold-500));
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .counselor-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--teal-100);
+    }
+
+    .btn-counselor {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--gold-50);
+      border: 1px solid var(--gold-300);
+      color: var(--gold-900);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .designer-footer {
+      width: 100%;
+      max-width: 445px;
+      margin: 14px auto 0;
+      text-align: center;
+      background: linear-gradient(270deg, var(--teal-900), var(--teal-800));
+      color: var(--gold-100);
+      border: 1px solid var(--gold-400);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(19, 78, 74, 0.2);
+    }
+
+    /* ==================== کارت داستان ==================== */
+    .story-card-inner {
+      padding: 20px;
+    }
+
+    .story-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .badge-teal {
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--teal-600);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .link-btn {
+      background: none;
+      color: var(--gold-700);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .story-visual {
+      width: 100%;
+      height: 128px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ccfbf1, #fef3c7);
+      border: 2px solid var(--gold-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 50px;
+      margin-bottom: 14px;
+    }
+
+    .story-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--teal-900);
+      margin-bottom: 8px;
+    }
+
+    .story-text {
+      font-size: 14px;
+      line-height: 1.9;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+
+    .story-skills-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .skill-chip {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--gold-50);
+      color: var(--gold-900);
+      border: 1px solid var(--gold-300);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-footer-credit {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--teal-100);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal-800);
+    }
+
+    /* ==================== بازی سه‌بعدی ==================== */
+    #game-3d-wrapper {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background: #e0f2fe;
+    }
+
+    #world-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    .hud-top {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-stats {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 253, 245, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid var(--gold-400);
+      border-radius: 16px;
+      padding: 6px 12px;
+      box-shadow: 0 8px 20px rgba(19, 78, 74, 0.22);
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--teal-900);
+    }
+
+    .hud-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--gold-300);
+    }
+
+    .hud-score-txt {
+      color: var(--emerald-700);
+    }
+
+    .compass-pill {
+      align-self: center;
+      background: rgba(19, 78, 74, 0.88);
+      color: var(--gold-100);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    #compass-arrow {
+      display: inline-block;
+      font-size: 16px;
+      transition: transform 0.08s linear;
+    }
+
+    #touch-hint {
+      position: fixed;
+      bottom: 192px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      pointer-events: none;
+      background: rgba(19, 78, 74, 0.78);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: opacity 0.5s;
+    }
+
+    /* جوی‌استیک لمسی موبایل */
+    #joystick-zone {
+      position: fixed;
+      bottom: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 128px;
+      height: 128px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(240, 253, 250, 0.56) 0%, rgba(13, 148, 136, 0.35) 100%);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 24px rgba(19, 78, 74, 0.28);
+      z-index: 25;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #joystick-knob {
+      width: 56px;
+      height: 56px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, #fbbf24, #d97706);
+      border: 3px solid #fffbeb;
+      box-shadow: 0 6px 14px rgba(120, 53, 15, 0.42);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    /* نوار فوتر ثابت در بازی سه‌بعدی */
+    .hud-footer-credit {
+      position: fixed;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      pointer-events: none;
+      background: rgba(19, 78, 74, 0.82);
+      color: var(--gold-100);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      max-width: 94vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==================== مودال‌های دوبعدی (سوال، چیستان، قاضی) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(19, 78, 74, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.z-high {
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.65);
+    }
+
+    .quiz-card {
+      width: 100%;
+      max-width: 450px;
+      padding: 18px;
+      margin: auto;
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-warn-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-900);
+      background: var(--gold-100);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .quiz-question-box {
+      width: 100%;
+      border-radius: 16px;
+      background: linear-gradient(270deg, #f0fdfa, #fffbeb);
+      border: 2px solid var(--teal-200);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-emoji-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--gold-200);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .quiz-q-text {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--teal-900);
+      line-height: 1.75;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: right;
+      padding: 11px 12px;
+      border-radius: 15px;
+      border: 2px solid var(--teal-200);
+      background: #ffffff;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .quiz-opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: var(--teal-50);
+      color: var(--teal-800);
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .opt-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.7;
+    }
+
+    .quiz-opt-btn.opt-correct-selected {
+      border-color: var(--emerald-600);
+      background: var(--emerald-500);
+    }
+    .quiz-opt-btn.opt-correct-selected .opt-letter {
+      background: #ffffff;
+      color: var(--emerald-700);
+    }
+    .quiz-opt-btn.opt-correct-selected .opt-text {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .quiz-opt-btn.opt-wrong-selected {
+      border-color: var(--rose-600);
+      background: var(--rose-500);
+    }
+    .quiz-opt-btn.opt-wrong-selected .opt-letter {
+      background: #ffffff;
+      color: var(--rose-700);
+    }
+    .quiz-opt-btn.opt-wrong-selected .opt-text {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .quiz-opt-btn.opt-correct-reveal {
+      border-color: var(--emerald-500);
+      background: var(--emerald-50);
+    }
+    .quiz-opt-btn.opt-correct-reveal .opt-letter {
+      background: var(--emerald-500);
+      color: #ffffff;
+    }
+    .quiz-opt-btn.opt-correct-reveal .opt-text {
+      color: var(--emerald-900);
+    }
+
+    /* بخش چیستان تایپی */
+    .riddle-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .riddle-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-hint {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--gold-100);
+      color: var(--gold-900);
+      border: 1px solid var(--gold-300);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-900);
+      background: var(--gold-50);
+      border: 1px dashed var(--gold-400);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .feedback-msg {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 12px;
+      line-height: 1.75;
+    }
+    .feedback-ok {
+      background: var(--emerald-100);
+      color: var(--emerald-900);
+      border: 1px solid var(--emerald-300);
+    }
+    .feedback-err {
+      background: var(--rose-50);
+      color: var(--rose-900);
+      border: 1px solid var(--rose-200);
+    }
+
+    /* ==================== گواهی پایان بازی ==================== */
+    .cert-card {
+      width: 100%;
+      max-width: 445px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .cert-badge {
+      display: inline-block;
+      background: var(--gold-100);
+      color: var(--gold-900);
+      border: 1px solid var(--gold-400);
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .cert-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .cert-stat-box {
+      border-radius: 16px;
+      padding: 12px 8px;
+      border: 2px solid var(--teal-200);
+      background: var(--teal-50);
+    }
+    .cert-stat-box.gold {
+      border-color: var(--gold-300);
+      background: var(--gold-50);
+    }
+
+    .cert-stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-700);
+      margin-bottom: 4px;
+    }
+    .cert-stat-box.gold .cert-stat-label {
+      color: var(--gold-700);
+    }
+
+    .cert-stat-val {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--teal-800);
+    }
+    .cert-stat-box.gold .cert-stat-val {
+      color: var(--gold-600);
+    }
+
+    .cert-message {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--teal-200);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: right;
+      font-size: 12.5px;
+      line-height: 1.85;
+      font-weight: 600;
+      color: var(--teal-900);
+      margin-bottom: 12px;
+    }
+
+    /* ==================== مودال رمز و پنل مشاور ==================== */
+    .pin-card {
+      width: 100%;
+      max-width: 320px;
+      background: #ffffff;
+      border: 2px solid var(--teal-500);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      letter-spacing: 6px;
+      font-size: 20px;
+      font-weight: 900;
+      border-radius: 16px;
+      border: 2px solid var(--teal-200);
+      background: var(--teal-50);
+      padding: 10px;
+      margin: 12px 0 8px;
+      outline: none;
+    }
+    .pin-input:focus {
+      border-color: var(--teal-600);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-sm-teal {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--teal-600);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .btn-sm-gray {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn-sm-rose {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--rose-600);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .dash-panel {
+      width: 100%;
+      max-width: 860px;
+      max-height: 92dvh;
+      background: #ffffff;
+      border: 2px solid var(--teal-500);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .dash-header {
+      background: linear-gradient(270deg, var(--teal-700), var(--teal-600));
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dash-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .dash-toolbar {
+      padding: 12px 16px;
+      background: var(--teal-50);
+      border-bottom: 1px solid var(--teal-200);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dash-kpis {
+      display: flex;
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--teal-200);
+      border-radius: 14px;
+      padding: 6px 14px;
+      text-align: center;
+    }
+    .kpi-box.gold {
+      border-color: var(--gold-300);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal-700);
+    }
+    .kpi-box.gold .kpi-label {
+      color: var(--gold-700);
+    }
+
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--teal-900);
+    }
+    .kpi-box.gold .kpi-val {
+      color: var(--gold-600);
+    }
+
+    .dash-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-csv {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--emerald-600);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-clear {
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--rose-100);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-300);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dash-table-wrap {
+      flex: 1;
+      overflow: auto;
+      padding: 12px 16px;
+    }
+
+    table.dash-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      min-width: 610px;
+    }
+
+    table.dash-table thead tr {
+      background: var(--teal-100);
+      color: var(--teal-900);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    table.dash-table th, table.dash-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--teal-100);
+      font-size: 13px;
+    }
+
+    .score-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .score-pill.high {
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+    }
+    .score-pill.mid {
+      background: var(--gold-100);
+      color: var(--gold-900);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- دکمه قطع و وصل موسیقی سنتی و صداگذاری در تمام صفحات -->
+  <button id="global-mute-btn" type="button" class="floating-music-btn" aria-label="قطع و وصل صدا" title="موسیقی و صدا">🔊</button>
+
+  <!-- ==================== مرحله ۰: صفحه ورود و ثبت‌نام دانش‌آموز ==================== -->
+  <section id="screen-register" class="screen-page">
+    <div class="container-sm">
+      <div class="hero-header">
+        <div class="hero-avatar animate-float">
+          <!-- تصویر SVG ساز تار و مروارید درخشان -->
+          <svg viewBox="0 0 100 100" width="76" height="76" aria-label="تار و مروارید">
+            <!-- کاسه ساز تار -->
+            <ellipse cx="36" cy="64" rx="18" ry="15" fill="#d97706" stroke="#fffbeb" stroke-width="2.5" transform="rotate(-35 36 64)"/>
+            <ellipse cx="47" cy="52" rx="13" ry="11" fill="#f59e0b" stroke="#fffbeb" stroke-width="2" transform="rotate(-35 47 52)"/>
+            <!-- دسته تار -->
+            <line x1="54" y1="45" x2="82" y2="17" stroke="#78350f" stroke-width="6" stroke-linecap="round"/>
+            <line x1="36" y1="64" x2="80" y2="19" stroke="#fef3c7" stroke-width="1.4"/>
+            <!-- مروارید درخشان در صدف -->
+            <circle cx="72" cy="70" r="13" fill="#fffbeb" stroke="#fbbf24" stroke-width="2.5"/>
+            <circle cx="68" cy="66" r="4" fill="#ffffff"/>
+            <path d="M56 76 Q72 89 88 76" fill="none" stroke="#99f6e4" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 class="hero-title">جواهرفروش و مرد نوازنده</h1>
+        <p class="hero-subtitle">ماجراجویی سه‌بعدی انصاف، هنر و مرواریدها 💎🪕⚖️</p>
+      </div>
+
+      <div class="card-white">
+        <div class="card-head">
+          <h2>ورود دانش‌آموز</h2>
+          <span class="badge-pill">پایه‌های اول تا ششم</span>
+        </div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="student-name" class="form-label">نام و نام خانوادگی</label>
+            <input id="student-name" type="text" class="form-input" placeholder="مثلاً: امیرعلی رضایی" required />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="student-school" class="form-label">نام مدرسه</label>
+              <select id="student-school" class="form-select" required>
+                <option value="نبوت">دبستان نبوت</option>
+                <option value="۱۷ شهریور">دبستان ۱۷ شهریور</option>
+                <option value="سایر">سایر مدارس</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="student-grade" class="form-label">پایه تحصیلی</label>
+              <select id="student-grade" class="form-select" required>
+                <option value="اول">پایه اول</option>
+                <option value="دوم">پایه دوم</option>
+                <option value="سوم">پایه سوم</option>
+                <option value="چهارم">پایه چهارم</option>
+                <option value="پنجم">پایه پنجم</option>
+                <option value="ششم">پایه ششم</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="register-error" class="error-box hidden">
+            لطفاً نام و نام خانوادگی خود را وارد کنید.
+          </p>
+
+          <button type="submit" class="game-btn btn-primary">
+            <span>شروع ماجراجویی</span>
+            <span>🪕💎</span>
+          </button>
+        </form>
+
+        <div class="counselor-wrap">
+          <button id="open-counselor-btn" type="button" class="btn-counselor">
+            📊 پنل مشاور / مشاهده نمرات دانش‌آموزان
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="designer-footer">
+      طراح و مشاور: اطهر غاله - مشاور دبستان‌های نبوت و هفده شهریور
+    </footer>
+  </section>
+
+  <!-- ==================== مرحله ۱: اسلایدهای مصور خلاصه داستان ==================== -->
+  <section id="screen-story" class="screen-center hidden">
+    <div class="container-sm storybook-card story-card-inner animate-pop">
+      <div class="story-top">
+        <span id="story-step-badge" class="badge-teal">داستان (۱ از ۴)</span>
+        <button id="story-skip-btn" type="button" class="link-btn">ورود مستقیم به خانه جواهرفروش</button>
+      </div>
+
+      <div id="story-visual" class="story-visual">💎🏠</div>
+      <h3 id="story-title" class="story-title">جواهرفروش و مرواریدها</h3>
+      <p id="story-text" class="story-text"></p>
+
+      <div id="story-skills" class="story-skills-chips hidden">
+        <span class="skill-chip">⚖️ مسئولیت‌پذیری و انصاف</span>
+        <span class="skill-chip">⏱️ مدیریت زمان</span>
+        <span class="skill-chip">💬 حل مسئله بدون دعوا</span>
+        <span class="skill-chip">🤝 احترام به زحمت دیگران</span>
+      </div>
+
+      <button id="story-next-btn" type="button" class="game-btn btn-gold">
+        صفحه بعد ⬅️
+      </button>
+
+      <div class="card-footer-credit">
+        طراح و مشاور: اطهر غاله - مشاور دبستان‌های نبوت و هفده شهریور
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== مرحله ۲: دنیای سه‌بعدی حیاط و خانه جواهرفروش ==================== -->
+  <section id="screen-3d" class="hidden">
+    <div id="game-3d-wrapper">
+      <canvas id="world-canvas"></canvas>
+
+      <div class="hud-top">
+        <div class="hud-row">
+          <div class="hud-stats">
+            <span>🫧</span>
+            <span id="hud-pearls">۰ / ۷</span>
+            <span class="hud-sep"></span>
+            <span>⭐</span>
+            <span id="hud-score" class="hud-score-txt">۰</span>
+          </div>
+          <!-- فضا برای دکمه ثابت صدا در گوشه چپ -->
+          <div style="width: 44px;"></div>
+        </div>
+
+        <div class="compass-pill">
+          <span id="compass-arrow">⬆️</span>
+          <span id="compass-text">به دنبال مروارید درخشان بگرد!</span>
+        </div>
+      </div>
+
+      <div id="touch-hint">با دایره پایین شاگرد نوازنده را حرکت بده 🪕</div>
+
+      <div id="joystick-zone" aria-label="کنترل حرکت شخصیت">
+        <div id="joystick-knob">🪕</div>
+      </div>
+
+      <div class="hud-footer-credit">
+        طراح و مشاور: اطهر غاله - مشاور دبستان‌های نبوت و هفده شهریور
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== پنجره دوبعدی چالش‌ها (سوال ۴گزینه‌ای، چیستان، قاضی کوچک) ==================== -->
+  <div id="challenge-modal" class="modal-backdrop hidden">
+    <div class="storybook-card quiz-card animate-pop">
+      <div class="quiz-header">
+        <span id="challenge-badge" class="badge-teal">چالش ۱ از ۶</span>
+        <span id="challenge-warn" class="quiz-warn-badge">⚠️ هر سوال فقط یک بار ثبت می‌شود</span>
+      </div>
+
+      <div class="quiz-question-box">
+        <div id="challenge-emoji" class="quiz-emoji-box">💎</div>
+        <h3 id="challenge-question" class="quiz-q-text"></h3>
+      </div>
+
+      <!-- حالت گزینه‌ای (سوالات تفکری و شبیه‌ساز قاضی) -->
+      <div id="challenge-options" class="quiz-options hidden"></div>
+
+      <!-- حالت چیستان تایپی با راهنما -->
+      <div id="challenge-riddle" class="riddle-box hidden">
+        <input id="riddle-input" type="text" class="form-input" placeholder="پاسخ چیستان را اینجا بنویس..." autocomplete="off" />
+        <p id="riddle-hint-box" class="hint-text hidden"></p>
+        <div class="riddle-actions">
+          <button id="riddle-submit-btn" type="button" class="game-btn btn-primary" style="flex: 1;">ثبت پاسخ نهایی ✓</button>
+          <button id="riddle-hint-btn" type="button" class="btn-hint">💡 راهنمایی</button>
+        </div>
+      </div>
+
+      <div id="challenge-feedback" class="feedback-msg hidden" style="margin-bottom: 12px;"></div>
+
+      <button id="challenge-continue-btn" type="button" class="game-btn btn-gold hidden">
+        ادامه جستجو در خانه جواهرفروش 💎
+      </button>
+
+      <div class="card-footer-credit">
+        طراح و مشاور: اطهر غاله - مشاور دبستان‌های نبوت و هفده شهریور
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مرحله پایانی: کارنامه، مدال قاضی عادل و پیام داستان ==================== -->
+  <section id="screen-certificate" class="screen-center hidden">
+    <div class="storybook-card cert-card animate-pop">
+      <div style="font-size: 46px; margin-bottom: 6px;" class="animate-float">⚖️💎🏆</div>
+      <span id="cert-medal-badge" class="cert-badge">مدال قاضی عادل و مهربان</span>
+      <h2 style="font-size: 23px; font-weight: 900; color: var(--teal-900); margin-bottom: 4px;">آفرین قهرمان دانا!</h2>
+      <p id="cert-student-info" style="font-size: 13px; font-weight: 700; color: var(--gold-700);"></p>
+
+      <div class="cert-stats">
+        <div class="cert-stat-box">
+          <div class="cert-stat-label">مرواریدهای پیدا شده</div>
+          <div id="cert-pearls" class="cert-stat-val">۷ از ۷ 🫧</div>
+        </div>
+        <div class="cert-stat-box gold">
+          <div class="cert-stat-label">ستاره‌های مهارت</div>
+          <div id="cert-score" class="cert-stat-val">۰ از ۷ ⭐</div>
+        </div>
+      </div>
+
+      <div class="cert-message">
+        <p id="cert-encouragement" style="font-weight: 800; color: var(--teal-800); margin-bottom: 6px;"></p>
+        <p style="font-size: 12px; color: #374151;">
+          🌟 <strong>درس بزرگ داستان:</strong> وقت و زحمت هر انسانی باارزش است! وقتی با کسی توافق می‌کنیم باید منصف باشیم، به قول و قرارمان احترام بگذاریم و در زمان اختلاف به‌جای دعوا، با گفت‌وگوی آرام و کمک گرفتن از فرد دانا مسئله را حل کنیم.
+        </p>
+      </div>
+
+      <p style="font-size: 12px; font-weight: 700; color: var(--emerald-700); margin-bottom: 12px;">
+        ✅ کارنامه شما با موفقیت در پنل مشاور ثبت شد.
+      </p>
+
+      <button id="play-again-btn" type="button" class="game-btn btn-primary">
+        بازی مجدد / دانش‌آموز جدید 🔄
+      </button>
+
+      <div class="card-footer-credit">
+        طراح و مشاور: اطهر غاله - مشاور دبستان‌های نبوت و هفده شهریور
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== مودال رمز عبور پنل مشاور ==================== -->
+  <div id="pin-modal" class="modal-backdrop z-high hidden">
+    <div class="pin-card animate-pop">
+      <div style="font-size: 32px; margin-bottom: 6px;">🔐</div>
+      <h3 style="font-size: 17px; font-weight: 900; color: var(--teal-900);">ورود به پنل مشاور</h3>
+      <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="رمز را وارد کنید" class="pin-input" />
+      <p id="pin-error" class="hidden" style="font-size: 12px; font-weight: 700; color: var(--rose-600); margin-bottom: 6px;">
+        رمز عبور اشتباه است!
+      </p>
+      <div class="btn-row">
+        <button id="pin-submit-btn" type="button" class="game-btn btn-sm-teal">ورود</button>
+        <button id="pin-cancel-btn" type="button" class="btn-sm-gray">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== پنل مشاور و کارنامه دانش‌آموزان ==================== -->
+  <div id="dashboard-modal" class="modal-backdrop z-high hidden">
+    <div class="dash-panel animate-pop">
+      <div class="dash-header">
+        <div>
+          <h3 style="font-size: 16px; font-weight: 900;">📊 پنل مشاور و کارنامه دانش‌آموزان</h3>
+          <p style="font-size: 11px; color: var(--gold-100); font-weight: 600;">
+            طراح و مشاور: اطهر غاله - مشاور دبستان‌های نبوت و هفده شهریور
+          </p>
+        </div>
+        <button id="close-dashboard-btn" type="button" class="dash-close">✕</button>
+      </div>
+
+      <div class="dash-toolbar">
+        <div class="dash-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">تعداد کل شرکت‌کنندگان</div>
+            <div id="dash-total-count" class="kpi-val">۰</div>
+          </div>
+          <div class="kpi-box gold">
+            <div class="kpi-label">میانگین نمره (از ۷)</div>
+            <div id="dash-avg-score" class="kpi-val">۰</div>
+          </div>
+        </div>
+
+        <div class="dash-actions">
+          <button id="export-csv-btn" type="button" class="game-btn btn-csv">📥 دریافت فایل اکسل (CSV)</button>
+          <button id="clear-data-btn" type="button" class="btn-clear">🗑️ پاک کردن اطلاعات</button>
+        </div>
+      </div>
+
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>ردیف</th>
+              <th>نام دانش‌آموز</th>
+              <th>مدرسه</th>
+              <th>پایه</th>
+              <th>مرواریدها</th>
+              <th>نمره مهارت (از ۷)</th>
+              <th>تاریخ و ساعت</th>
+            </tr>
+          </thead>
+          <tbody id="dash-table-body">
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 24px; color: var(--teal-700); font-weight: 700;">
+                هنوز رکوردی ثبت نشده است.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== مودال تایید پاک کردن اطلاعات ==================== -->
+  <div id="confirm-clear-modal" class="modal-backdrop z-high hidden">
+    <div class="pin-card animate-pop" style="border-color: var(--rose-300);">
+      <div style="font-size: 32px; margin-bottom: 6px;">⚠️</div>
+      <h4 style="font-size: 16px; font-weight: 900; color: var(--rose-700); margin-bottom: 6px;">پاک کردن تمام رکوردها؟</h4>
+      <p style="font-size: 12px; font-weight: 600; color: #4b5563; margin-bottom: 14px;">
+        با تایید این گزینه، تمام نمرات ثبت‌شده دانش‌آموزان حذف خواهد شد.
+      </p>
+      <div class="btn-row">
+        <button id="confirm-clear-yes" type="button" class="btn-sm-rose">بله، پاک شود</button>
+        <button id="confirm-clear-no" type="button" class="btn-sm-gray">انصراف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== اسکریپت کامل بازی (۱۰۰٪ آفلاین و بدون فیلترشکن) ==================== -->
+  <script>
+    // =========================================================
+    // ۱. داده‌های داستان و ۷ چالش مهارتی (۵ سوال مهارت زندگی + ۲ چیستان)
+    // =========================================================
+    const STORY_SLIDES = [
+      {
+        visual: "💎🏠",
+        title: "جواهرفروش و مرواریدها",
+        text: "در روزگاران قدیم، مرد جواهرفروشی علاقه زیادی به مروارید داشت اما نمی‌توانست آن‌ها را سوراخ کند. پس از دوستش کمک خواست و او شاگرد ماهرش را به خانه جواهرفروش فرستاد."
+      },
+      {
+        visual: "🪕🎶",
+        title: "نواختن تار در تمام روز",
+        text: "وقتی جواهرفروش به زیرزمین رفت، شاگرد جوان تار زیبایی دید و شروع به نواختن کرد. جواهرفروش از صدای دلنشین تار بسیار خوشحال شد و از او خواست تا شب به نواختن ادامه دهد!"
+      },
+      {
+        visual: "😠⚖️",
+        title: "اختلاف بر سر دستمزد و قضاوت عادلانه",
+        text: "شب که شد جواهرفروش گفت: «تو مرواریدی سوراخ نکردی، پس دستمزدی نمی‌دهم!» شاگرد به‌جای دعوا نزد قاضی دانا رفت. قاضی گفت: «چون به خواسته تو تار زده، حق با شاگرد است و باید دستمزدش را بدهی.»"
+      },
+      {
+        visual: "🌟🤝",
+        title: "آماده ماجراجویی در باغ جواهرفروش؟",
+        text: "در حیاط و باغ عمارت جواهرفروش ۷ مروارید درخشان پنهان شده است! با شاگرد نوازنده بگرد، مرواریدها را پیدا کن و با حل ۵ سؤال مهارت زندگی و ۲ چیستان، «مدال قاضی عادل و مهربان» را بگیر!",
+        showSkills: true
+      }
+    ];
+
+    const CHALLENGES = [
+      {
+        kind: "mcq",
+        badge: "سؤال ۱ از ۷ • مدیریت وظیفه و توافق",
+        emoji: "⏱️",
+        question: "شاگرد برای سوراخ کردن مروارید آمده بود؛ وقتی صاحب‌کار از او خواست تار بزند، بهترین رفتار شاگرد چه بود تا در پایان مشکلی پیش نیاید؟",
+        options: [
+          "بدون هیچ حرفی فقط تار بزند و اصلاً به کار اصلی فکر نکند",
+          "با ادب کار اصلی را یادآوری کند و درباره دستمزد و زمان با صاحب‌کار به توافق برسد",
+          "عصبانی شود و خانه جواهرفروش را ترک کند",
+          "تار را قایم کند تا مجبور به نواختن نشود"
+        ],
+        correct: 1,
+        okMsg: "🎉 آفرین! گفت‌وگو و توافق شفاف درباره کار و دستمزد از بروز سوءتفاهم جلوگیری می‌کند.",
+        errMsg: "🌱 این گزینه اشتباه ثبت شد و قابل تغییر نیست. پاسخ درست با رنگ سبز مشخص شده تا یاد بگیری!"
+      },
+      {
+        kind: "mcq",
+        badge: "سؤال ۲ از ۷ • انصاف و ارزش زمان",
+        emoji: "⚖️",
+        question: "چرا قاضی دانا گفت حق با شاگرد نوازنده است؟",
+        options: [
+          "چون قاضی فقط از صدای تار خوشش می‌آمد",
+          "چون شاگرد تمام روز وقتش را به خواسته و دستور جواهرفروش صرف کرده بود",
+          "چون جواهرفروش خیلی ثروتمند بود",
+          "چون شاگرد دوست صمیمی قاضی بود"
+        ],
+        correct: 1,
+        okMsg: "🎉 دقیقاً! وقت و زحمت هر انسانی باارزش است و وقتی کاری به خواسته صاحب‌کار انجام می‌شود، باید منصفانه دستمزدش پرداخت شود.",
+        errMsg: "🌱 این گزینه اشتباه ثبت شد و قابل تغییر نیست. پاسخ درست با رنگ سبز مشخص شده است."
+      },
+      {
+        kind: "mcq",
+        badge: "سؤال ۳ از ۷ • حل اختلاف بدون دعوا",
+        emoji: "💬",
+        question: "شاگرد وقتی دید جواهرفروش دستمزدش را نمی‌دهد، چه کار درستی انجام داد؟",
+        options: [
+          "با جواهرفروش دعوا کرد و وسایل او را شکست",
+          "قهر کرد و دیگر هرگز سر کار نرفت",
+          "به‌جای دعوا و پرخاش، برای احقاق حقش نزد فرد دانا و قانون (قاضی) رفت",
+          "یکی از مرواریدها را یواشکی برداشت"
+        ],
+        correct: 2,
+        okMsg: "🎉 بسیار عالی! هنگام اختلاف، آرامش، گفت‌وگوی منطقی و کمک گرفتن از فرد دانا بهترین راه حل مسئله است.",
+        errMsg: "🌱 این گزینه اشتباه ثبت شد و قابل تغییر نیست. پاسخ درست با رنگ سبز مشخص شده است."
+      },
+      {
+        kind: "mcq",
+        badge: "سؤال ۴ از ۷ • مسئولیت‌پذیری و پذیرش اشتباه",
+        emoji: "🤝",
+        question: "مرد جواهرفروش وقتی حرف قاضی را شنید و فهمید اشتباه کرده است، کدام رفتار درست و مسئولانه را انجام داد؟",
+        options: [
+          "باز هم لجبازی کرد و قبول نکرد که اشتباه کرده است",
+          "اشتباهش را پذیرفت و با احترام دستمزد شاگرد را کامل پرداخت کرد",
+          "از دست قاضی و شاگرد قهر کرد و رفت",
+          "فقط بخش کوچکی از دستمزد را داد"
+        ],
+        correct: 1,
+        okMsg: "🎉 عالی! شجاعت در پذیرش اشتباه و جبران آن، نشانه بزرگ‌منشی و مسئولیت‌پذیری است.",
+        errMsg: "🌱 این گزینه اشتباه ثبت شد و قابل تغییر نیست. پاسخ درست با رنگ سبز مشخص شده است."
+      },
+      {
+        kind: "judge",
+        badge: "سؤال ۵ از ۷ • شبیه‌ساز قاضی کوچک و همدلی",
+        emoji: "👑",
+        question: "اگر تو جای جواهرفروش بودی، بعد از اینکه فهمیدی شاگرد تمام روز به خواسته تو برایت تار نواخته، چطور با او صحبت می‌کردی و چه تصمیمی می‌گرفتی؟",
+        options: [
+          "از هنر زیبایش تشکر می‌کردم، می‌پذیرفتم که به خواسته من نواخته و دستمزد کاملش را با خوشرویی می‌دادم",
+          "به او می‌گفتم فقط نصف دستمزد را می‌دهم چون مرواریدها مانده‌اند",
+          "با عصبانیت می‌گفتم تقصیر خودت است که حواست به زمان نبود",
+          "قول می‌دادم هفته‌ی بعد شاید چیزی به او بدهم"
+        ],
+        correct: 0,
+        okMsg: "🏆 شاهکار! تو با انصاف و همدلی بهترین تصمیم را گرفتی و «مدال قاضی عادل و مهربان» را به دست آوردی!",
+        errMsg: "🌱 این انتخاب ثبت شد و قابل تغییر نیست. بهترین و منصفانه‌ترین تصمیم با رنگ سبز مشخص شده است."
+      },
+      {
+        kind: "riddle",
+        badge: "چیستان ۱ از ۲ • چالش ۶ از ۷",
+        emoji: "🪕",
+        question: "«من دست ندارم ولی با سرانگشت تو آواز می‌خوانم، اگر حواست به من باشد ساعت‌ها مثل برق می‌گذرد! من کیستم؟»",
+        answers: ["تار", "ساز تار", "ساز", "موسیقی", "موسيقى"],
+        hint: "💡 راهنمایی: نام سازی سنتی با سه حرف که شاگرد جوان در داستان می‌نواخت (با حرف «ت» شروع می‌شود).",
+        correctLabel: "تار (موسیقی)",
+        okMsg: "🎉 هوش عالی! پاسخ درست «تار / موسیقی» است و ۱ ستاره گرفتی!",
+        errMsg: "🌱 پاسخ این چیستان اشتباه ثبت شد و قابل تغییر نیست. جواب درست «تار (موسیقی)» بود!"
+      },
+      {
+        kind: "riddle",
+        badge: "چیستان ۲ از ۲ • چالش ۷ از ۷",
+        emoji: "🫧",
+        question: "«در دل صدف پنهانم و درخشان، اما درخشش ارزش یک انسان از من بیشتر است! من چیستم؟»",
+        answers: ["مروارید", "مرواريد", "مرواریدها", "مرواريدها"],
+        hint: "💡 راهنمایی: گوهر سفید و گردی که جواهرفروش می‌خواست آن‌ها را سوراخ کند (با حرف «م» شروع می‌شود).",
+        correctLabel: "مروارید",
+        okMsg: "🎉 فوق‌العاده بود! پاسخ درست «مروارید» است و ۱ ستاره گرفتی!",
+        errMsg: "🌱 پاسخ این چیستان اشتباه ثبت شد و قابل تغییر نیست. جواب درست «مروارید» بود!"
+      }
+    ];
+
+    // =========================================================
+    // ۲. موسیقی بسیار ملایم و آرامش‌بخش (صدای نرم چنگ/سنتور و پد لطیف)
+    //    ۱۰۰٪ با Web Audio API و بدون فایل صوتی خارجی
+    // =========================================================
+    let audioCtx = null;
+    let musicMasterGain = null;
+    let musicDelayNode = null;
+    let isMuted = false;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
+    // ملودی بسیار آرام و رؤیایی در گام ملایم (بدون ضرب تند)
+    const CALM_MELODY = [
+      293.66, 0, 369.99, 440.00,  0, 369.99, 329.63, 0,
+      293.66, 0, 440.00, 493.88,  0, 440.00, 369.99, 0,
+      587.33, 0, 493.88, 440.00,  0, 369.99, 329.63, 0,
+      369.99, 0, 329.63, 293.66,  0, 0, 220.00, 0
+    ];
+
+    // نت‌های همراه بسیار نرم در پس‌زمینه
+    const CALM_HARP = [
+      146.83, 220.00, 293.66, 220.00,  164.81, 246.94, 329.63, 246.94,
+      196.00, 246.94, 293.66, 246.94,  146.83, 220.00, 293.66, 220.00,
+      196.00, 293.66, 369.99, 293.66,  164.81, 246.94, 329.63, 246.94,
+      146.83, 220.00, 293.66, 220.00,  146.83, 0, 220.00, 0
+    ];
+
+    function ensureAudio() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            audioCtx = new AC();
+            musicMasterGain = audioCtx.createGain();
+            musicMasterGain.gain.value = 0.72;
+
+            musicDelayNode = audioCtx.createDelay(0.8);
+            musicDelayNode.delayTime.value = 0.44;
+            const feedbackGain = audioCtx.createGain();
+            feedbackGain.gain.value = 0.34;
+            const delayFilter = audioCtx.createBiquadFilter();
+            delayFilter.type = 'lowpass';
+            delayFilter.frequency.value = 1150;
+
+            musicMasterGain.connect(audioCtx.destination);
+            musicMasterGain.connect(musicDelayNode);
+            musicDelayNode.connect(delayFilter);
+            delayFilter.connect(feedbackGain);
+            feedbackGain.connect(musicDelayNode);
+            delayFilter.connect(audioCtx.destination);
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+    }
+
+    function playGentleNote(freq, volume = 0.036, duration = 1.65) {
+      if (isMuted || !freq) return;
+      try {
+        ensureAudio();
+        if (!audioCtx || !musicMasterGain) return;
+        const now = audioCtx.currentTime;
+
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq, now);
+        osc2.detune.setValueAtTime(2.5, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1100, now);
+        filter.frequency.exponentialRampToValueAtTime(380, now + duration);
+
+        gain.gain.setValueAtTime(0.0005, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0005, now + duration);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(musicMasterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.05);
+        osc2.stop(now + duration + 0.05);
+      } catch (e) {}
+    }
+
+    function playWarmPad(freq, duration = 5.2, volume = 0.016) {
+      if (isMuted || !freq) return;
+      try {
+        ensureAudio();
+        if (!audioCtx || !musicMasterGain) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0005, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 1.4);
+        gain.gain.exponentialRampToValueAtTime(0.0005, now + duration);
+
+        osc.connect(gain);
+        gain.connect(musicMasterGain);
+        osc.start(now);
+        osc.stop(now + duration + 0.08);
+      } catch (e) {}
+    }
+
+    function startBackgroundMusic() {
+      ensureAudio();
+      if (bgmTimer) return;
+      bgmTimer = window.setInterval(() => {
+        if (isMuted) return;
+        const idx = bgmStep % CALM_MELODY.length;
+        const leadNote = CALM_MELODY[idx];
+        const harpNote = CALM_HARP[idx];
+
+        if (leadNote > 0) playGentleNote(leadNote, 0.036, 1.8);
+        if (harpNote > 0) playGentleNote(harpNote, 0.017, 1.35);
+
+        if (idx % 8 === 0) {
+          playWarmPad(146.83, 5.4, 0.016);
+          playWarmPad(220.00, 5.4, 0.011);
+          playWarmPad(185.00, 5.4, 0.008);
+        }
+
+        bgmStep++;
+      }, 680);
+    }
+
+    function playTone(freq, duration, type = 'sine', volume = 0.14, delay = 0) {
+      if (isMuted) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function sfxPearlFound() {
+      playTone(523.25, 0.12, 'triangle', 0.15, 0);
+      playTone(659.25, 0.12, 'triangle', 0.15, 0.09);
+      playTone(880.00, 0.24, 'triangle', 0.17, 0.18);
+    }
+
+    function sfxCorrect() {
+      playTone(587.33, 0.12, 'sine', 0.16, 0);
+      playTone(739.99, 0.12, 'sine', 0.16, 0.1);
+      playTone(880.00, 0.26, 'sine', 0.18, 0.2);
+    }
+
+    function sfxWrong() {
+      playTone(290, 0.18, 'triangle', 0.1, 0);
+      playTone(220, 0.24, 'triangle', 0.1, 0.16);
+    }
+
+    function sfxVictory() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((n, i) => {
+        playTone(n, 0.26, 'triangle', 0.16, i * 0.12);
+      });
+    }
+
+    document.getElementById('global-mute-btn').addEventListener('click', () => {
+      ensureAudio();
+      isMuted = !isMuted;
+      document.getElementById('global-mute-btn').textContent = isMuted ? '🔇' : '🔊';
+      if (!isMuted) startBackgroundMusic();
+    });
+
+    // =========================================================
+    // ۳. ذخیره‌سازی محلی کارنامه دانش‌آموزان (localStorage)
+    // =========================================================
+    const STORAGE_KEY = 'jeweler_musician_student_records_v1';
+    let studentRecords = [];
+
+    function loadLocalRecords() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            studentRecords = parsed;
+            studentRecords.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          }
+        }
+      } catch (err) {
+        studentRecords = [];
+      }
+      renderDashboardTable();
+    }
+
+    function persistLocalRecords() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(studentRecords));
+      } catch (err) {}
+    }
+
+    function saveStudentRecord(record) {
+      studentRecords.unshift({ id: 'rec-' + Date.now(), ...record });
+      persistLocalRecords();
+      renderDashboardTable();
+    }
+
+    function clearAllStudentRecords() {
+      studentRecords = [];
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {}
+      renderDashboardTable();
+    }
+
+    // =========================================================
+    // ۴. وضعیت بازی و توابع کمکی
+    // =========================================================
+    let currentStudent = { name: '', school: 'نبوت', grade: 'اول' };
+    let storyIndex = 0;
+    let pearlsCollected = 0;
+    let totalScore = 0;
+    let earnedJudgeMedal = false;
+    let isChallengeOpen = false;
+    let challengeLocked = false;
+    let currentChallengeIdx = 0;
+    let gameActive = false;
+
+    function toFaDigits(num) {
+      return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function normalizeFa(str) {
+      return String(str || '')
+        .trim()
+        .replace(/ي/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/\s+/g, ' ');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showScreen(screenId) {
+      ['screen-register', 'screen-story', 'screen-3d', 'screen-certificate'].forEach((id) => {
+        document.getElementById(id).classList.toggle('hidden', id !== screenId);
+      });
+    }
+
+    // =========================================================
+    // ۵. ثبت‌نام و اسلایدهای داستان
+    // =========================================================
+    document.getElementById('register-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      ensureAudio();
+      startBackgroundMusic();
+
+      const nameVal = document.getElementById('student-name').value.trim();
+      const schoolVal = document.getElementById('student-school').value;
+      const gradeVal = document.getElementById('student-grade').value;
+      const errEl = document.getElementById('register-error');
+
+      if (!nameVal) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      currentStudent = { name: nameVal, school: schoolVal, grade: gradeVal };
+      storyIndex = 0;
+      renderStorySlide();
+      showScreen('screen-story');
+      playTone(440, 0.12, 'triangle', 0.12);
+    });
+
+    function renderStorySlide() {
+      const slide = STORY_SLIDES[storyIndex];
+      document.getElementById('story-step-badge').textContent =
+        `داستان (${toFaDigits(storyIndex + 1)} از ${toFaDigits(STORY_SLIDES.length)})`;
+      document.getElementById('story-visual').textContent = slide.visual;
+      document.getElementById('story-title').textContent = slide.title;
+      document.getElementById('story-text').textContent = slide.text;
+
+      const skillsEl = document.getElementById('story-skills');
+      const nextBtn = document.getElementById('story-next-btn');
+      if (slide.showSkills) {
+        skillsEl.classList.remove('hidden');
+        nextBtn.textContent = 'ورود به باغ عمارت جواهرفروش! 💎🪕';
+      } else {
+        skillsEl.classList.add('hidden');
+        nextBtn.textContent = 'صفحه بعد ⬅️';
+      }
+    }
+
+    document.getElementById('story-next-btn').addEventListener('click', () => {
+      if (storyIndex < STORY_SLIDES.length - 1) {
+        storyIndex++;
+        renderStorySlide();
+        playTone(500, 0.1, 'triangle', 0.1);
+      } else {
+        start3DGame();
+      }
+    });
+
+    document.getElementById('story-skip-btn').addEventListener('click', start3DGame);
+
+    // =========================================================
+    // ۶. پنجره دوبعدی چالش‌ها (ثبت قطعی یک‌باره بدون امکان تغییر)
+    // =========================================================
+    function openChallengeModal(challengeIdx) {
+      const ch = CHALLENGES[challengeIdx];
+      currentChallengeIdx = challengeIdx;
+      isChallengeOpen = true;
+      challengeLocked = false;
+      joyInput.x = 0;
+      joyInput.y = 0;
+      resetJoystickVisual();
+
+      document.getElementById('challenge-badge').textContent = ch.badge;
+      document.getElementById('challenge-emoji').textContent = ch.emoji;
+      document.getElementById('challenge-question').textContent = ch.question;
+
+      const optionsBox = document.getElementById('challenge-options');
+      const riddleBox = document.getElementById('challenge-riddle');
+      const hintBox = document.getElementById('riddle-hint-box');
+      const riddleInput = document.getElementById('riddle-input');
+      const riddleSubmitBtn = document.getElementById('riddle-submit-btn');
+      const riddleHintBtn = document.getElementById('riddle-hint-btn');
+      const fb = document.getElementById('challenge-feedback');
+      const contBtn = document.getElementById('challenge-continue-btn');
+
+      fb.classList.add('hidden');
+      contBtn.classList.add('hidden');
+
+      if (ch.kind === 'riddle') {
+        optionsBox.classList.add('hidden');
+        riddleBox.classList.remove('hidden');
+        riddleInput.value = '';
+        riddleInput.disabled = false;
+        riddleSubmitBtn.disabled = false;
+        riddleHintBtn.disabled = false;
+        hintBox.textContent = ch.hint;
+        hintBox.classList.add('hidden');
+        setTimeout(() => riddleInput.focus(), 120);
+      } else {
+        riddleBox.classList.add('hidden');
+        optionsBox.classList.remove('hidden');
+        optionsBox.innerHTML = '';
+        const letters = ['الف', 'ب', 'ج', 'د'];
+        ch.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt-btn';
+          btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span class="opt-text">${optText}</span>`;
+          btn.addEventListener('click', () => handleSingleAttemptOption(idx));
+          optionsBox.appendChild(btn);
+        });
+      }
+
+      document.getElementById('challenge-modal').classList.remove('hidden');
+    }
+
+    function handleSingleAttemptOption(selectedIdx) {
+      if (challengeLocked) return; // قفل کامل: امکان انتخاب مجدد وجود ندارد
+      challengeLocked = true;
+
+      const ch = CHALLENGES[currentChallengeIdx];
+      const buttons = document.querySelectorAll('#challenge-options button');
+      const fb = document.getElementById('challenge-feedback');
+      const contBtn = document.getElementById('challenge-continue-btn');
+
+      buttons.forEach((b) => {
+        b.disabled = true;
+        b.style.pointerEvents = 'none';
+      });
+
+      fb.classList.remove('hidden', 'feedback-ok', 'feedback-err');
+
+      if (selectedIdx === ch.correct) {
+        totalScore++;
+        if (ch.kind === 'judge') earnedJudgeMedal = true;
+        sfxCorrect();
+        buttons[selectedIdx].classList.add('opt-correct-selected');
+        fb.classList.add('feedback-ok');
+        fb.textContent = ch.okMsg;
+      } else {
+        sfxWrong();
+        buttons[selectedIdx].classList.add('opt-wrong-selected');
+        buttons[ch.correct].classList.add('opt-correct-reveal');
+        fb.classList.add('feedback-err');
+        fb.textContent = ch.errMsg;
+      }
+
+      updateHUD();
+      contBtn.textContent = pearlsCollected >= CHALLENGES.length
+        ? 'مشاهده کارنامه و مدال نهایی 🏆'
+        : 'ادامه جستجو در باغ جواهرفروش 💎';
+      contBtn.classList.remove('hidden');
+    }
+
+    function handleSingleAttemptRiddle() {
+      if (challengeLocked) return;
+      const ch = CHALLENGES[currentChallengeIdx];
+      const inputEl = document.getElementById('riddle-input');
+      const userVal = normalizeFa(inputEl.value);
+      const fb = document.getElementById('challenge-feedback');
+
+      if (!userVal) {
+        fb.classList.remove('hidden', 'feedback-ok', 'feedback-err');
+        fb.classList.add('feedback-err');
+        fb.textContent = 'لطفاً اول پاسخ چیستان را تایپ کن!';
+        return;
+      }
+
+      // ثبت قطعی یک‌باره پاسخ چیستان
+      challengeLocked = true;
+      inputEl.disabled = true;
+      document.getElementById('riddle-submit-btn').disabled = true;
+      document.getElementById('riddle-hint-btn').disabled = true;
+
+      const isCorrect = ch.answers.some((ans) => {
+        const normAns = normalizeFa(ans);
+        return userVal === normAns || userVal.includes(normAns);
+      });
+
+      fb.classList.remove('hidden', 'feedback-ok', 'feedback-err');
+      if (isCorrect) {
+        totalScore++;
+        sfxCorrect();
+        fb.classList.add('feedback-ok');
+        fb.textContent = ch.okMsg;
+      } else {
+        sfxWrong();
+        fb.classList.add('feedback-err');
+        fb.textContent = ch.errMsg;
+      }
+
+      updateHUD();
+      const contBtn = document.getElementById('challenge-continue-btn');
+      contBtn.textContent = pearlsCollected >= CHALLENGES.length
+        ? 'مشاهده کارنامه و مدال نهایی 🏆'
+        : 'ادامه جستجو در باغ جواهرفروش 💎';
+      contBtn.classList.remove('hidden');
+    }
+
+    document.getElementById('riddle-submit-btn').addEventListener('click', handleSingleAttemptRiddle);
+    document.getElementById('riddle-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSingleAttemptRiddle();
+      }
+    });
+    document.getElementById('riddle-hint-btn').addEventListener('click', () => {
+      document.getElementById('riddle-hint-box').classList.remove('hidden');
+      playTone(660, 0.1, 'sine', 0.1);
+    });
+
+    document.getElementById('challenge-continue-btn').addEventListener('click', () => {
+      document.getElementById('challenge-modal').classList.add('hidden');
+      isChallengeOpen = false;
+      if (pearlsCollected >= CHALLENGES.length) finishGame();
+    });
+
+    function updateHUD() {
+      document.getElementById('hud-pearls').textContent = `${toFaDigits(pearlsCollected)} / ۷`;
+      document.getElementById('hud-score').textContent = toFaDigits(totalScore);
+    }
+
+    function finishGame() {
+      gameActive = false;
+      sfxVictory();
+
+      let persianDate = '';
+      try {
+        persianDate = new Intl.DateTimeFormat('fa-IR', {
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit'
+        }).format(new Date());
+      } catch (e) {
+        persianDate = new Date().toLocaleString();
+      }
+
+      document.getElementById('cert-medal-badge').textContent = earnedJudgeMedal
+        ? '🏅 مدال قاضی عادل و مهربان'
+        : '🌟 نشان تلاشگر مهارت‌های زندگی';
+
+      document.getElementById('cert-student-info').textContent =
+        `${currentStudent.name} | مدرسه ${currentStudent.school} | پایه ${currentStudent.grade}`;
+      document.getElementById('cert-pearls').textContent = `${toFaDigits(pearlsCollected)} از ۷ 🫧`;
+      document.getElementById('cert-score').textContent = `${toFaDigits(totalScore)} از ۷ ⭐`;
+
+      const encEl = document.getElementById('cert-encouragement');
+      if (totalScore >= 6) {
+        encEl.textContent = '✨ بی‌نظیر بودی قهرمان! تو با انصاف، دقت و هوش بالا توانستی تمام مرواریدهای دانایی را جمع کنی!';
+      } else if (totalScore >= 4) {
+        encEl.textContent = '👏 آفرین! تلاش بسیار خوبی داشتی و نکات مهمی درباره انصاف، مسئولیت‌پذیری و گفت‌وگو یاد گرفتی!';
+      } else {
+        encEl.textContent = '🌱 خسته نباشی دوست خوبم! حالا که پاسخ‌های درست را یاد گرفتی، در زندگی واقعی هم عادل و مهربان باش!';
+      }
+
+      showScreen('screen-certificate');
+
+      saveStudentRecord({
+        name: currentStudent.name,
+        school: currentStudent.school,
+        grade: currentStudent.grade,
+        pearls: pearlsCollected,
+        score: totalScore,
+        completed: true,
+        dateTime: persianDate,
+        createdAt: Date.now()
+      });
+    }
+
+    document.getElementById('play-again-btn').addEventListener('click', () => {
+      document.getElementById('student-name').value = '';
+      showScreen('screen-register');
+    });
+
+    // =========================================================
+    // ۷. موتور سه‌بعدی اختصاصی باغ و عمارت ایرانی جواهرفروش
+    // =========================================================
+    const canvas = document.getElementById('world-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const player = { x: 0, y: 0, z: 10, rotY: Math.PI, isMoving: false };
+    const cam = { x: 0, y: 6.4, z: 19, yawOffset: 0, pitch: 0.42 };
+    const joyInput = { x: 0, y: 0 };
+    const keysPressed = {};
+    // مختصات ۷ مروارید درخشان در حیاط و باغ عمارت جواهرفروش
+    const PEARL_POSITIONS = [
+      { x: 0, z: -9.5 },
+      { x: 15, z: -13 },
+      { x: 19, z: 5 },
+      { x: 10, z: 19 },
+      { x: -3, z: 19 },
+      { x: -16, z: 14 },
+      { x: -18, z: -11 }
+    ];
+
+    let pillars = [];
+    let cypressTrees = [];
+    let pearlChests = [];
+    let flowerBeds = [];
+    let worldPearls = [];
+    let musicNotes = [];
+    let sparkles = [];
+    let clouds = [];
+    let worldInitialized = false;
+
+    function initWorldData() {
+      if (worldInitialized) return;
+      worldInitialized = true;
+
+      // ستون‌های کاشی‌کاری فیروزه‌ای و فانوس‌دار اطراف حیاط
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        const r = 27;
+        pillars.push({
+          x: Math.cos(a) * r,
+          z: Math.sin(a) * r,
+          hasLantern: i % 2 === 0,
+          collider: true,
+          radius: 1.15
+        });
+      }
+
+      // درختان سرو و نارنج پربار در گوشه‌های باغ ایرانی
+      const treeCoords = [
+        [11.5, -7.5], [-11.5, -7.5], [11.5, 10.5], [-11.5, 10.5],
+        [22, -16], [-22, -16], [22, 16], [-22, 16],
+        [0, -23], [0, 23]
+      ];
+      treeCoords.forEach(([tx, tz], idx) => {
+        cypressTrees.push({
+          x: tx,
+          z: tz,
+          isOrange: idx % 2 === 1,
+          scale: 0.96 + (idx % 3) * 0.15,
+          collider: true,
+          radius: 1.05
+        });
+      });
+
+      // باغچه‌های گل رز و لاله رنگارنگ
+      const flowerColors = ['#fb7185', '#f43f5e', '#facc15', '#c084fc', '#fb923c'];
+      for (let i = 0; i < 28; i++) {
+        const a = (i / 28) * Math.PI * 2 + 0.12;
+        const r = i % 2 === 0 ? 7.2 : 21.5;
+        flowerBeds.push({
+          x: Math.cos(a) * r,
+          z: Math.sin(a) * r,
+          color: flowerColors[i % flowerColors.length],
+          size: 0.75 + (i % 3) * 0.15
+        });
+      }
+
+      // صندوقچه‌های جواهر و مروارید تزیینی
+      pearlChests = [
+        { x: 8.2, z: -1.5 },
+        { x: -8.2, z: 2.0 },
+        { x: 0, z: -17.5 }
+      ];
+
+      // نت‌های موسیقی طلایی معلق در هوا
+      for (let i = 0; i < 18; i++) {
+        musicNotes.push({
+          x: (Math.random() - 0.5) * 40,
+          y: 1.8 + Math.random() * 6.5,
+          z: (Math.random() - 0.5) * 40,
+          speed: 0.5 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          symbol: i % 2 === 0 ? '♪' : '♫'
+        });
+      }
+
+      // ذرات درخشان جادویی در هوای باغ
+      for (let i = 0; i < 32; i++) {
+        sparkles.push({
+          x: (Math.random() - 0.5) * 42,
+          y: 0.8 + Math.random() * 6,
+          z: (Math.random() - 0.5) * 42,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.8 + Math.random() * 1.2
+        });
+      }
+
+      // ابرهای نرم آسمانی
+      for (let i = 0; i < 7; i++) {
+        clouds.push({
+          offset: i * 0.9,
+          yRatio: 0.12 + (i % 3) * 0.06,
+          size: 28 + (i % 3) * 14
+        });
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      setupCameraDrag();
+    }
+
+    function resetPearls() {
+      worldPearls = PEARL_POSITIONS.map((p, idx) => ({
+        x: p.x,
+        z: p.z,
+        index: idx,
+        collected: false
+      }));
+    }
+
+    function resizeCanvas() {
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(viewW * dpr);
+      canvas.height = Math.floor(viewH * dpr);
+      canvas.style.width = viewW + 'px';
+      canvas.style.height = viewH + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function start3DGame() {
+      initWorldData();
+      pearlsCollected = 0;
+      totalScore = 0;
+      earnedJudgeMedal = false;
+      isChallengeOpen = false;
+      gameActive = true;
+
+      player.x = 0;
+      player.y = 0;
+      player.z = 10;
+      player.rotY = Math.PI;
+      cam.yawOffset = 0;
+      cam.x = 0;
+      cam.y = 6.2;
+      cam.z = 19.5;
+
+      resetPearls();
+      updateHUD();
+      showScreen('screen-3d');
+      resizeCanvas();
+
+      const hint = document.getElementById('touch-hint');
+      hint.style.opacity = '1';
+      setTimeout(() => { hint.style.opacity = '0'; }, 4200);
+    }
+
+    function setupCameraDrag() {
+      let dragging = false;
+      let lastX = 0;
+      canvas.addEventListener('mousedown', (e) => { dragging = true; lastX = e.clientX; });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging || !gameActive || isChallengeOpen) return;
+        cam.yawOffset -= (e.clientX - lastX) * 0.006;
+        lastX = e.clientX;
+      });
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) { dragging = true; lastX = e.touches[0].clientX; }
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => { dragging = false; }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (!dragging || !gameActive || isChallengeOpen || e.touches.length !== 1) return;
+        cam.yawOffset -= (e.touches[0].clientX - lastX) * 0.007;
+        lastX = e.touches[0].clientX;
+      }, { passive: true });
+    }
+
+    function project3D(wx, wy, wz, sinY, cosY, sinP, cosP, focal) {
+      const dx = wx - cam.x;
+      const dy = wy - cam.y;
+      const dz = wz - cam.z;
+
+      const rx = dx * cosY - dz * sinY;
+      const rz1 = dx * sinY + dz * cosY;
+
+      const ry = dy * cosP - rz1 * sinP;
+      const rz = dy * sinP + rz1 * cosP;
+
+      const depth = -rz;
+      if (depth <= 0.6) return null;
+
+      const scale = focal / depth;
+      return {
+        x: viewW * 0.5 + rx * scale,
+        y: viewH * 0.5 - ry * scale,
+        scale,
+        depth
+      };
+    }
+
+    function drawGroundCircle(cx, cz, radius, fillStyle, strokeStyle, sinY, cosY, sinP, cosP, focal, segments = 24) {
+      ctx.beginPath();
+      let started = false;
+      for (let i = 0; i <= segments; i++) {
+        const a = (i / segments) * Math.PI * 2;
+        const p = project3D(cx + Math.cos(a) * radius, 0.03, cz + Math.sin(a) * radius, sinY, cosY, sinP, cosP, focal);
+        if (!p) continue;
+        if (!started) { ctx.moveTo(p.x, p.y); started = true; }
+        else ctx.lineTo(p.x, p.y);
+      }
+      if (!started) return;
+      ctx.closePath();
+      if (fillStyle) { ctx.fillStyle = fillStyle; ctx.fill(); }
+      if (strokeStyle) { ctx.strokeStyle = strokeStyle; ctx.lineWidth = 2.5; ctx.stroke(); }
+    }
+
+    // رسم ستون کاشی‌کاری ایرانی همراه با فانوس طلایی درخشان
+    function drawPillar3D(pl, pBase, elapsed, sinY, cosY, sinP, cosP, focal) {
+      const pTop = project3D(pl.x, 5.6, pl.z, sinY, cosY, sinP, cosP, focal);
+      const pMid = project3D(pl.x, 2.8, pl.z, sinY, cosY, sinP, cosP, focal);
+      if (!pTop) return;
+      const wBase = 0.68 * pBase.scale;
+      const wTop = 0.58 * pTop.scale;
+
+      ctx.fillStyle = 'rgba(19, 78, 74, 0.14)';
+      ctx.beginPath();
+      ctx.ellipse(pBase.x, pBase.y, wBase * 1.5, wBase * 0.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const colGrad = ctx.createLinearGradient(pBase.x - wBase, 0, pBase.x + wBase, 0);
+      colGrad.addColorStop(0, '#fde68a');
+      colGrad.addColorStop(0.45, '#fffbeb');
+      colGrad.addColorStop(1, '#d6b27c');
+      ctx.fillStyle = colGrad;
+      ctx.beginPath();
+      ctx.moveTo(pBase.x - wBase, pBase.y);
+      ctx.lineTo(pBase.x + wBase, pBase.y);
+      ctx.lineTo(pTop.x + wTop, pTop.y);
+      ctx.lineTo(pTop.x - wTop, pTop.y);
+      ctx.closePath();
+      ctx.fill();
+
+      if (pMid) {
+        const wMid = 0.63 * pMid.scale;
+        ctx.fillStyle = '#0d9488';
+        ctx.fillRect(pMid.x - wMid, pMid.y - wMid * 0.35, wMid * 2, wMid * 0.7);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(pMid.x - wMid, pMid.y - wMid * 0.08, wMid * 2, wMid * 0.16);
+      }
+
+      ctx.fillStyle = '#0f766e';
+      ctx.fillRect(pTop.x - wTop * 1.4, pTop.y - wTop * 0.85, wTop * 2.8, wTop * 0.9);
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.arc(pTop.x, pTop.y - wTop * 0.85, wTop * 1.05, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      if (pl.hasLantern) {
+        const glow = 0.78 + Math.sin(elapsed * 4 + pl.x) * 0.22;
+        const lr = wTop * 1.85;
+        const lGrad = ctx.createRadialGradient(pTop.x, pTop.y - wTop * 1.8, lr * 0.1, pTop.x, pTop.y - wTop * 1.8, lr);
+        lGrad.addColorStop(0, `rgba(254, 240, 138, ${0.9 * glow})`);
+        lGrad.addColorStop(0.5, `rgba(251, 191, 36, ${0.35 * glow})`);
+        lGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+        ctx.fillStyle = lGrad;
+        ctx.beginPath();
+        ctx.arc(pTop.x, pTop.y - wTop * 1.8, lr, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(pTop.x, pTop.y - wTop * 1.8, Math.max(2, wTop * 0.42), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // رسم درخت سرو و نارنج پرجزئیات باغ ایرانی
+    function drawCourtyardTree3D(tr, pBase, sinY, cosY, sinP, cosP, focal) {
+      const s = tr.scale;
+      const pTop = project3D(tr.x, 2.8 * s, tr.z, sinY, cosY, sinP, cosP, focal);
+      const pCrown = project3D(tr.x, 3.8 * s, tr.z, sinY, cosY, sinP, cosP, focal);
+      if (!pTop || !pCrown) return;
+
+      ctx.fillStyle = 'rgba(19, 78, 74, 0.2)';
+      ctx.beginPath();
+      ctx.ellipse(pBase.x, pBase.y, 1.55 * s * pBase.scale, 0.6 * s * pBase.scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      const bw = 0.4 * s * pBase.scale;
+      const tw = 0.26 * s * pTop.scale;
+      ctx.fillStyle = '#78350f';
+      ctx.beginPath();
+      ctx.moveTo(pBase.x - bw, pBase.y);
+      ctx.lineTo(pBase.x + bw, pBase.y);
+      ctx.lineTo(pTop.x + tw, pTop.y);
+      ctx.lineTo(pTop.x - tw, pTop.y);
+      ctx.closePath();
+      ctx.fill();
+
+      if (tr.isOrange) {
+        const r = 1.85 * s * pCrown.scale;
+        const g = ctx.createRadialGradient(pCrown.x - r * 0.3, pCrown.y - r * 0.35, r * 0.1, pCrown.x, pCrown.y, r);
+        g.addColorStop(0, '#86efac');
+        g.addColorStop(0.55, '#16a34a');
+        g.addColorStop(1, '#14532d');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(pCrown.x, pCrown.y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f97316';
+        [[-0.42, -0.18], [0.38, -0.28], [0.12, 0.36], [-0.34, 0.26], [0.42, 0.18]].forEach(([ox, oy]) => {
+          ctx.beginPath();
+          ctx.arc(pCrown.x + ox * r, pCrown.y + oy * r, Math.max(2, r * 0.14), 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.fillStyle = '#ffffff';
+        [[-0.1, -0.4], [0.22, -0.05], [-0.25, 0.05]].forEach(([ox, oy]) => {
+          ctx.beginPath();
+          ctx.arc(pCrown.x + ox * r, pCrown.y + oy * r, Math.max(1.5, r * 0.08), 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else {
+        const pPeak = project3D(tr.x, 6.6 * s, tr.z, sinY, cosY, sinP, cosP, focal);
+        if (!pPeak) return;
+        const r = 1.38 * s * pTop.scale;
+        const g = ctx.createLinearGradient(pTop.x - r, pTop.y, pTop.x + r, pPeak.y);
+        g.addColorStop(0, '#0f766e');
+        g.addColorStop(0.5, '#14b8a6');
+        g.addColorStop(1, '#065f46');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(pPeak.x, pPeak.y);
+        ctx.quadraticCurveTo(pTop.x + r * 1.15, pTop.y - r * 0.4, pTop.x + r * 0.9, pTop.y + r * 0.35);
+        ctx.lineTo(pTop.x - r * 0.9, pTop.y + r * 0.35);
+        ctx.quadraticCurveTo(pTop.x - r * 1.15, pTop.y - r * 0.4, pPeak.x, pPeak.y);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // رسم باغچه گل رنگارنگ
+    function drawFlowerBed3D(fl, pBase) {
+      const s = fl.size * pBase.scale;
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath();
+      ctx.ellipse(pBase.x, pBase.y, s * 0.95, s * 0.42, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = fl.color;
+      [[-0.45, -0.2], [0, -0.35], [0.45, -0.18], [-0.2, 0.05], [0.25, 0.08]].forEach(([ox, oy]) => {
+        ctx.beginPath();
+        ctx.arc(pBase.x + ox * s, pBase.y + oy * s, Math.max(2, s * 0.22), 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    // رسم مروارید درخشان در صدف طلایی همراه با ستاره‌های چرخان
+    function drawPearl3D(pr, pBase, elapsed, sinY, cosY, sinP, cosP, focal) {
+      const bob = Math.sin(elapsed * 3.2 + pr.index) * 0.24;
+      const pOrb = project3D(pr.x, 1.35 + bob, pr.z, sinY, cosY, sinP, cosP, focal);
+      const pBeamTop = project3D(pr.x, 7.2, pr.z, sinY, cosY, sinP, cosP, focal);
+      if (!pOrb) return;
+
+      if (pBeamTop) {
+        const bw = 0.8 * pBase.scale;
+        const tw = 0.26 * pBeamTop.scale;
+        const grad = ctx.createLinearGradient(pBase.x, pBase.y, pBeamTop.x, pBeamTop.y);
+        grad.addColorStop(0, 'rgba(253, 224, 71, 0.45)');
+        grad.addColorStop(0.45, 'rgba(153, 246, 228, 0.3)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(pBase.x - bw, pBase.y);
+        ctx.lineTo(pBase.x + bw, pBase.y);
+        ctx.lineTo(pBeamTop.x + tw, pBeamTop.y);
+        ctx.lineTo(pBeamTop.x - tw, pBeamTop.y);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      const pulse = 1 + Math.sin(elapsed * 4 + pr.index) * 0.16;
+      ctx.strokeStyle = 'rgba(251, 191, 36, 0.9)';
+      ctx.lineWidth = Math.max(2, 0.12 * pBase.scale);
+      ctx.beginPath();
+      ctx.ellipse(pBase.x, pBase.y, 1.12 * pulse * pBase.scale, 0.45 * pulse * pBase.scale, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const r = 0.68 * pOrb.scale;
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.ellipse(pOrb.x, pOrb.y + r * 0.55, r * 1.25, r * 0.48, 0, 0, Math.PI);
+      ctx.fill();
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.ellipse(pOrb.x, pOrb.y + r * 0.48, r * 1.05, r * 0.3, 0, 0, Math.PI);
+      ctx.fill();
+
+      const aura = ctx.createRadialGradient(pOrb.x, pOrb.y, r * 0.3, pOrb.x, pOrb.y, r * 1.9);
+      aura.addColorStop(0, 'rgba(255, 255, 255, 0.7)');
+      aura.addColorStop(0.55, 'rgba(153, 246, 228, 0.32)');
+      aura.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(pOrb.x, pOrb.y, r * 1.9, 0, Math.PI * 2);
+      ctx.fill();
+
+      const orbGrad = ctx.createRadialGradient(pOrb.x - r * 0.32, pOrb.y - r * 0.32, r * 0.08, pOrb.x, pOrb.y, r);
+      orbGrad.addColorStop(0, '#ffffff');
+      orbGrad.addColorStop(0.45, '#fef9c3');
+      orbGrad.addColorStop(0.8, '#fbcfe8');
+      orbGrad.addColorStop(1, '#14b8a6');
+      ctx.fillStyle = orbGrad;
+      ctx.beginPath();
+      ctx.arc(pOrb.x, pOrb.y, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let k = 0; k < 2; k++) {
+        const ang = elapsed * 2.8 + k * Math.PI + pr.index;
+        const sx = pOrb.x + Math.cos(ang) * r * 1.35;
+        const sy = pOrb.y + Math.sin(ang) * r * 0.65;
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.arc(sx, sy, Math.max(2, r * 0.16), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // رسم فواره آب متحرک وسط حوض فیروزه‌ای و ماهی‌های قرمز
+    function drawFountainAndFish3D(elapsed, sinY, cosY, sinP, cosP, focal) {
+      for (let f = 0; f < 3; f++) {
+        const ang = elapsed * (0.75 + f * 0.15) + f * 2.1;
+        const rad = 2.1 + (f % 2) * 0.9;
+        const fx = Math.cos(ang) * rad;
+        const fz = Math.sin(ang) * rad;
+        const pf = project3D(fx, 0.08, fz, sinY, cosY, sinP, cosP, focal);
+        if (pf) {
+          ctx.fillStyle = f === 1 ? '#fbbf24' : '#f97316';
+          ctx.beginPath();
+          ctx.ellipse(pf.x, pf.y, Math.max(2.5, 0.28 * pf.scale), Math.max(1.5, 0.14 * pf.scale), -ang, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      const pBase = project3D(0, 0.1, 0, sinY, cosY, sinP, cosP, focal);
+      const pNozzle = project3D(0, 1.3, 0, sinY, cosY, sinP, cosP, focal);
+      if (pBase && pNozzle) {
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath();
+        ctx.ellipse(pBase.x, pBase.y, 0.85 * pBase.scale, 0.35 * pBase.scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0d9488';
+        ctx.fillRect(pNozzle.x - 0.24 * pNozzle.scale, pNozzle.y, 0.48 * pNozzle.scale, pBase.y - pNozzle.y);
+
+        for (let j = 0; j < 8; j++) {
+          const dir = (j / 8) * Math.PI * 2 + elapsed * 0.3;
+          for (let step = 0; step < 5; step++) {
+            const t = ((elapsed * 1.4 + step * 0.2 + j * 0.13) % 1);
+            const wx = Math.cos(dir) * t * 2.4;
+            const wz = Math.sin(dir) * t * 2.4;
+            const wy = 1.3 + Math.sin(t * Math.PI) * 2.1 - t * 1.2;
+            const pd = project3D(wx, Math.max(0.1, wy), wz, sinY, cosY, sinP, cosP, focal);
+            if (pd) {
+              ctx.fillStyle = `rgba(224, 242, 254, ${0.9 - t * 0.5})`;
+              ctx.beginPath();
+              ctx.arc(pd.x, pd.y, Math.max(1.8, 0.13 * pd.scale), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      }
+    }
+
+    // رسم شخصیت شاگرد نوازنده با ساز تار (چرخان ۳۶۰ درجه)
+    function drawPlayer3D(elapsed, sinY, cosY, sinP, cosP, focal) {
+      const pShadow = project3D(player.x, 0.04, player.z, sinY, cosY, sinP, cosP, focal);
+      if (pShadow) {
+        ctx.fillStyle = 'rgba(19, 78, 74, 0.24)';
+        ctx.beginPath();
+        ctx.ellipse(pShadow.x, pShadow.y, 0.9 * pShadow.scale, 0.38 * pShadow.scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const sinR = Math.sin(player.rotY);
+      const cosR = Math.cos(player.rotY);
+      const toWorld = (lx, ly, lz) => ({
+        x: player.x + lx * cosR + lz * sinR,
+        y: player.y + ly,
+        z: player.z - lx * sinR + lz * cosR
+      });
+
+      const step = player.isMoving ? Math.sin(elapsed * 13) * 0.2 : 0;
+
+      const parts = [
+        { ...toWorld(-0.24, 0.2 + Math.max(0, step), 0.12), r: 0.2, c1: '#78350f', c2: '#451a03' },
+        { ...toWorld(0.24, 0.2 + Math.max(0, -step), -0.12), r: 0.2, c1: '#78350f', c2: '#451a03' },
+        { ...toWorld(0, 0.78, 0), r: 0.58, c1: '#14b8a6', c2: '#0f766e' },
+        { ...toWorld(0, 1.25, 0), r: 0.48, c1: '#2dd4bf', c2: '#0d9488' },
+        { ...toWorld(0, 0.92, 0.28), r: 0.34, c1: '#fcd34d', c2: '#d97706' },
+        { ...toWorld(0, 1.85, 0.05), r: 0.42, c1: '#fed7aa', c2: '#fdba74' },
+        { ...toWorld(0, 2.2, 0.02), r: 0.36, c1: '#fbbf24', c2: '#b45309' },
+        { ...toWorld(-0.14, 1.88, 0.42), r: 0.065, c1: '#1c1917', c2: '#000000' },
+        { ...toWorld(0.14, 1.88, 0.42), r: 0.065, c1: '#1c1917', c2: '#000000' },
+        { ...toWorld(0.45, 1.15, 0.32), r: 0.34, c1: '#f59e0b', c2: '#92400e' },
+        { ...toWorld(0.65, 1.48, 0.45), r: 0.16, c1: '#b45309', c2: '#78350f' }
+      ];
+
+      const projected = [];
+      for (const pt of parts) {
+        const p = project3D(pt.x, pt.y, pt.z, sinY, cosY, sinP, cosP, focal);
+        if (p) projected.push({ p, r: pt.r, c1: pt.c1, c2: pt.c2 });
+      }
+      projected.sort((a, b) => b.p.depth - a.p.depth);
+
+      for (const it of projected) {
+        const rad = Math.max(1.5, it.r * it.p.scale);
+        const g = ctx.createRadialGradient(it.p.x - rad * 0.3, it.p.y - rad * 0.3, rad * 0.1, it.p.x, it.p.y, rad);
+        g.addColorStop(0, it.c1);
+        g.addColorStop(1, it.c2);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(it.p.x, it.p.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // رسم شخصیت جواهرفروش و قاضی دانا در حیاط همراه با برچسب نام
+    function drawNPC3D(role, x, z, elapsed, sinY, cosY, sinP, cosP, focal) {
+      const bob = Math.sin(elapsed * 2.5 + x) * 0.06;
+      const pShadow = project3D(x, 0.04, z, sinY, cosY, sinP, cosP, focal);
+      const pBody = project3D(x, 0.9 + bob, z, sinY, cosY, sinP, cosP, focal);
+      const pHead = project3D(x, 1.75 + bob, z, sinY, cosY, sinP, cosP, focal);
+      const pTag = project3D(x, 2.75 + bob, z, sinY, cosY, sinP, cosP, focal);
+      if (!pBody || !pHead) return;
+
+      if (pShadow) {
+        ctx.fillStyle = 'rgba(19, 78, 74, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(pShadow.x, pShadow.y, 0.8 * pShadow.scale, 0.32 * pShadow.scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const bGrad = ctx.createRadialGradient(pBody.x - 0.15 * pBody.scale, pBody.y - 0.2 * pBody.scale, 2, pBody.x, pBody.y, 0.65 * pBody.scale);
+      if (role === 'judge') {
+        bGrad.addColorStop(0, '#14b8a6');
+        bGrad.addColorStop(1, '#115e59');
+      } else {
+        bGrad.addColorStop(0, '#f59e0b');
+        bGrad.addColorStop(1, '#92400e');
+      }
+      ctx.fillStyle = bGrad;
+      ctx.beginPath();
+      ctx.arc(pBody.x, pBody.y, 0.62 * pBody.scale, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fed7aa';
+      ctx.beginPath();
+      ctx.arc(pHead.x, pHead.y, 0.39 * pHead.scale, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = role === 'judge' ? '#f8fafc' : '#fcd34d';
+      ctx.beginPath();
+      ctx.arc(pHead.x, pHead.y - 0.32 * pHead.scale, 0.34 * pHead.scale, Math.PI, Math.PI * 2);
+      ctx.fill();
+
+      if (pTag && pTag.depth < 24) {
+        const label = role === 'judge' ? '⚖️ قاضی دانا' : '💎 جواهرفروش';
+        ctx.font = 'bold 12px Tahoma, sans-serif';
+        const tw = ctx.measureText(label).width + 16;
+        ctx.fillStyle = 'rgba(19, 78, 74, 0.82)';
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(pTag.x - tw / 2, pTag.y - 12, tw, 22, 10);
+        } else {
+          ctx.rect(pTag.x - tw / 2, pTag.y - 12, tw, 22);
+        }
+        ctx.fill();
+        ctx.fillStyle = '#fef3c7';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, pTag.x, pTag.y + 3);
+        ctx.textAlign = 'start';
+      }
+    }
+
+    // =========================================================
+    // ۸. کنترل جوی‌استیک لمسی موبایل و کیبورد
+    // =========================================================
+    const joystickZone = document.getElementById('joystick-zone');
+    const joystickKnob = document.getElementById('joystick-knob');
+    let joyTouchId = null;
+    const maxJoyRadius = 36;
+
+    function updateJoystickFromPoint(clientX, clientY) {
+      const rect = joystickZone.getBoundingClientRect();
+      let dx = clientX - (rect.left + rect.width / 2);
+      let dy = clientY - (rect.top + rect.height / 2);
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxJoyRadius) {
+        dx = (dx / dist) * maxJoyRadius;
+        dy = (dy / dist) * maxJoyRadius;
+      }
+      joystickKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      joyInput.x = dx / maxJoyRadius;
+      joyInput.y = dy / maxJoyRadius;
+    }
+
+    function resetJoystickVisual() {
+      joystickKnob.style.transform = 'translate(0px, 0px)';
+    }
+
+    joystickZone.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      ensureAudio();
+      startBackgroundMusic();
+      const t = e.changedTouches[0];
+      joyTouchId = t.identifier;
+      updateJoystickFromPoint(t.clientX, t.clientY);
+    }, { passive: false });
+
+    joystickZone.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      for (let i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === joyTouchId) {
+          updateJoystickFromPoint(e.changedTouches[i].clientX, e.changedTouches[i].clientY);
+          break;
+        }
+      }
+    }, { passive: false });
+
+    const endTouchJoy = (e) => {
+      for (let i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === joyTouchId) {
+          joyTouchId = null;
+          joyInput.x = 0;
+          joyInput.y = 0;
+          resetJoystickVisual();
+          break;
+        }
+      }
+    };
+    joystickZone.addEventListener('touchend', endTouchJoy);
+    joystickZone.addEventListener('touchcancel', endTouchJoy);
+
+    let mouseJoyActive = false;
+    joystickZone.addEventListener('mousedown', (e) => {
+      e.stopPropagation();
+      ensureAudio();
+      startBackgroundMusic();
+      mouseJoyActive = true;
+      updateJoystickFromPoint(e.clientX, e.clientY);
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (mouseJoyActive) updateJoystickFromPoint(e.clientX, e.clientY);
+    });
+    window.addEventListener('mouseup', () => {
+      if (mouseJoyActive) {
+        mouseJoyActive = false;
+        joyInput.x = 0;
+        joyInput.y = 0;
+        resetJoystickVisual();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => { keysPressed[e.key.toLowerCase()] = true; });
+    window.addEventListener('keyup', (e) => { keysPressed[e.key.toLowerCase()] = false; });
+
+    // =========================================================
+    // ۹. حلقه اصلی بازی و رندر سه‌بعدی (۶۰ فریم روان)
+    // =========================================================
+    let lastTime = performance.now();
+
+    function gameLoop(now) {
+      requestAnimationFrame(gameLoop);
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (!gameActive || !worldInitialized) return;
+      const elapsed = now * 0.001;
+
+      // ۱) به‌روزرسانی حرکت شاگرد نوازنده
+      player.isMoving = false;
+      if (!isChallengeOpen) {
+        let moveX = joyInput.x;
+        let moveZ = joyInput.y;
+        if (keysPressed['arrowup'] || keysPressed['w']) moveZ -= 1;
+        if (keysPressed['arrowdown'] || keysPressed['s']) moveZ += 1;
+        if (keysPressed['arrowleft'] || keysPressed['a']) moveX -= 1;
+        if (keysPressed['arrowright'] || keysPressed['d']) moveX += 1;
+
+        const mag = Math.hypot(moveX, moveZ);
+        if (mag > 0.08) {
+          player.isMoving = true;
+          const nx = moveX / Math.max(mag, 1);
+          const nz = moveZ / Math.max(mag, 1);
+
+          const sinC = Math.sin(cam.yawOffset);
+          const cosC = Math.cos(cam.yawOffset);
+          const worldDX = nx * cosC + nz * sinC;
+          const worldDZ = -nx * sinC + nz * cosC;
+
+          const speed = 10.2 * Math.min(mag, 1);
+          const nextX = player.x + worldDX * speed * dt;
+          const nextZ = player.z + worldDZ * speed * dt;
+
+          // محدودیت حیاط، حوض مرکزی و موانع
+          const distCenter = Math.hypot(nextX, nextZ);
+          let blocked = distCenter > 24.8 || distCenter < 5.4;
+
+          if (!blocked) {
+            for (const tr of cypressTrees) {
+              if (tr.collider && Math.hypot(nextX - tr.x, nextZ - tr.z) < tr.radius + 0.65) {
+                blocked = true;
+                break;
+              }
+            }
+          }
+
+          if (!blocked) {
+            player.x = nextX;
+            player.z = nextZ;
+          }
+
+          const targetRot = Math.atan2(worldDX, worldDZ);
+          let diff = targetRot - player.rotY;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          player.rotY += diff * Math.min(1, dt * 12);
+
+          player.y = Math.abs(Math.sin(elapsed * 12)) * 0.2;
+        } else {
+          player.y *= 0.85;
+        }
+      }
+
+      // ۲) بررسی پیدا کردن مروارید و جهت‌یاب قطب‌نما
+      let nearestPearl = null;
+      let nearestDist = Infinity;
+      for (const pr of worldPearls) {
+        if (pr.collected) continue;
+        const d = Math.hypot(player.x - pr.x, player.z - pr.z);
+        if (d < nearestDist) {
+          nearestDist = d;
+          nearestPearl = pr;
+        }
+        if (!isChallengeOpen && d < 2.3) {
+          pr.collected = true;
+          const chIdx = pearlsCollected;
+          pearlsCollected++;
+          updateHUD();
+          sfxPearlFound();
+          openChallengeModal(chIdx);
+          break;
+        }
+      }
+
+      if (nearestPearl) {
+        const dx = nearestPearl.x - player.x;
+        const dz = nearestPearl.z - player.z;
+        const angleToPearl = Math.atan2(dx, -dz) - cam.yawOffset;
+        document.getElementById('compass-arrow').style.transform = `rotate(${(angleToPearl * 180) / Math.PI}deg)`;
+        document.getElementById('compass-text').textContent = `${toFaDigits(Math.max(1, Math.round(nearestDist)))} قدم تا مروارید بعدی`;
+      }
+
+      // ۳) حرکت نرم دوربین سه‌بعدی
+      const camDist = 9.6;
+      const desiredCamX = player.x + Math.sin(cam.yawOffset) * camDist;
+      const desiredCamZ = player.z + Math.cos(cam.yawOffset) * camDist;
+      cam.x += (desiredCamX - cam.x) * Math.min(1, dt * 6);
+      cam.z += (desiredCamZ - cam.z) * Math.min(1, dt * 6);
+      cam.y = 6.2;
+
+      // ۴) رسم آسمان طلایی-فیروزه‌ای رویایی، خورشید، ابرها و گنبدهای عمارت در افق
+      const horizonY = viewH * 0.36;
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, '#0284c7');
+      skyGrad.addColorStop(0.42, '#38bdf8');
+      skyGrad.addColorStop(0.78, '#fde68a');
+      skyGrad.addColorStop(1, '#fed7aa');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, viewW, horizonY + 2);
+
+      const sunX = ((viewW * 0.55 - cam.yawOffset * 190) % (viewW * 1.8) + viewW * 1.8) % (viewW * 1.8) - viewW * 0.4;
+      const sunGrad = ctx.createRadialGradient(sunX, horizonY * 0.45, 6, sunX, horizonY * 0.45, 76);
+      sunGrad.addColorStop(0, '#ffffff');
+      sunGrad.addColorStop(0.32, 'rgba(254, 240, 138, 0.92)');
+      sunGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath();
+      ctx.arc(sunX, horizonY * 0.45, 76, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+      for (const cl of clouds) {
+        const cx = ((viewW * 0.2 + (cl.offset * 240 - cam.yawOffset * 160 + elapsed * 6)) % (viewW + 200) + (viewW + 200)) % (viewW + 200) - 100;
+        const cy = horizonY * cl.yRatio;
+        ctx.beginPath();
+        ctx.arc(cx, cy, cl.size * 0.5, 0, Math.PI * 2);
+        ctx.arc(cx + cl.size * 0.45, cy - 4, cl.size * 0.62, 0, Math.PI * 2);
+        ctx.arc(cx + cl.size * 0.95, cy, cl.size * 0.46, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const skylineShift = ((-cam.yawOffset * 210) % 260 + 260) % 260;
+      for (let sx = -260 + skylineShift; sx < viewW + 260; sx += 260) {
+        ctx.fillStyle = 'rgba(15, 118, 110, 0.22)';
+        ctx.fillRect(sx, horizonY - 24, 260, 26);
+        ctx.fillStyle = 'rgba(13, 148, 136, 0.34)';
+        ctx.beginPath();
+        ctx.arc(sx + 130, horizonY - 24, 42, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(217, 119, 6, 0.5)';
+        ctx.fillRect(sx + 128, horizonY - 76, 4, 12);
+        ctx.fillStyle = 'rgba(15, 118, 110, 0.28)';
+        ctx.fillRect(sx + 48, horizonY - 56, 12, 34);
+        ctx.fillRect(sx + 200, horizonY - 56, 12, 34);
+      }
+
+      const groundGrad = ctx.createLinearGradient(0, horizonY, 0, viewH);
+      groundGrad.addColorStop(0, '#fef3c7');
+      groundGrad.addColorStop(0.35, '#f5d09c');
+      groundGrad.addColorStop(1, '#d9b078');
+      ctx.fillStyle = groundGrad;
+      ctx.fillRect(0, horizonY, viewW, viewH - horizonY);
+
+      const sinY = Math.sin(cam.yawOffset);
+      const cosY = Math.cos(cam.yawOffset);
+      const sinP = Math.sin(cam.pitch);
+      const cosP = Math.cos(cam.pitch);
+      const focal = Math.min(viewW, viewH) * 0.92;
+
+      drawGroundCircle(0, 0, 25.8, null, 'rgba(13, 148, 136, 0.35)', sinY, cosY, sinP, cosP, focal, 36);
+      drawGroundCircle(0, 0, 17.2, 'rgba(254, 249, 195, 0.32)', 'rgba(217, 119, 6, 0.35)', sinY, cosY, sinP, cosP, focal, 36);
+      drawGroundCircle(0, 0, 11.2, null, 'rgba(20, 184, 166, 0.28)', sinY, cosY, sinP, cosP, focal, 32);
+
+      drawGroundCircle(0, 0, 5.1, '#fffbeb', '#b45309', sinY, cosY, sinP, cosP, focal, 30);
+      drawGroundCircle(0, 0, 4.35, '#0891b2', '#0e7490', sinY, cosY, sinP, cosP, focal, 30);
+      drawGroundCircle(0, 0, 3.65, '#22d3ee', null, sinY, cosY, sinP, cosP, focal, 28);
+      drawGroundCircle(0, 0, 1.5 + Math.sin(elapsed * 3.2) * 0.24, null, 'rgba(255,255,255,0.65)', sinY, cosY, sinP, cosP, focal, 22);
+      drawGroundCircle(0, 0, 2.6 + Math.cos(elapsed * 2.6) * 0.2, null, 'rgba(255,255,255,0.35)', sinY, cosY, sinP, cosP, focal, 22);
+
+      // ۵) صف رندر سه‌بعدی با مرتب‌سازی عمقی
+      const queue = [];
+
+      const pFountain = project3D(0, 0, 0, sinY, cosY, sinP, cosP, focal);
+      if (pFountain) queue.push({ type: 'fountain', p: pFountain, depth: pFountain.depth });
+
+      for (const pl of pillars) {
+        const p = project3D(pl.x, 0, pl.z, sinY, cosY, sinP, cosP, focal);
+        if (p && p.depth < 65) queue.push({ type: 'pillar', data: pl, p, depth: p.depth });
+      }
+
+      for (const tr of cypressTrees) {
+        const p = project3D(tr.x, 0, tr.z, sinY, cosY, sinP, cosP, focal);
+        if (p && p.depth < 65) queue.push({ type: 'tree', data: tr, p, depth: p.depth });
+      }
+
+      for (const fl of flowerBeds) {
+        const p = project3D(fl.x, 0.05, fl.z, sinY, cosY, sinP, cosP, focal);
+        if (p && p.depth < 48) queue.push({ type: 'flower', data: fl, p, depth: p.depth });
+      }
+
+      for (const ch of pearlChests) {
+        const p = project3D(ch.x, 0.35, ch.z, sinY, cosY, sinP, cosP, focal);
+        if (p && p.depth < 50) queue.push({ type: 'chest', p, depth: p.depth });
+      }
+
+      for (const pr of worldPearls) {
+        if (pr.collected) continue;
+        const p = project3D(pr.x, 0, pr.z, sinY, cosY, sinP, cosP, focal);
+        if (p && p.depth < 65) queue.push({ type: 'pearl', data: pr, p, depth: p.depth });
+      }
+
+      const pJeweler = project3D(6.2, 0, 5.2, sinY, cosY, sinP, cosP, focal);
+      if (pJeweler) queue.push({ type: 'jeweler', p: pJeweler, depth: pJeweler.depth });
+
+      const pJudge = project3D(-6.2, 0, -5.2, sinY, cosY, sinP, cosP, focal);
+      if (pJudge) queue.push({ type: 'judge', p: pJudge, depth: pJudge.depth });
+
+      const pPlayer = project3D(player.x, 0, player.z, sinY, cosY, sinP, cosP, focal);
+      if (pPlayer) queue.push({ type: 'player', p: pPlayer, depth: pPlayer.depth });
+
+      for (const nt of musicNotes) {
+        nt.y += nt.speed * dt;
+        if (nt.y > 9.5) nt.y = 1.2;
+        const p = project3D(nt.x + Math.sin(elapsed + nt.phase) * 0.4, nt.y, nt.z, sinY, cosY, sinP, cosP, focal);
+        if (p && p.depth < 40) queue.push({ type: 'note', data: nt, p, depth: p.depth });
+      }
+
+      for (const sp of sparkles) {
+        sp.y += Math.sin(elapsed * sp.speed + sp.phase) * 0.25 * dt;
+        const p = project3D(sp.x, sp.y, sp.z, sinY, cosY, sinP, cosP, focal);
+        if (p && p.depth < 38) queue.push({ type: 'sparkle', data: sp, p, depth: p.depth });
+      }
+
+      queue.sort((a, b) => b.depth - a.depth);
+
+      for (const item of queue) {
+        if (item.type === 'fountain') {
+          drawFountainAndFish3D(elapsed, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'pillar') {
+          drawPillar3D(item.data, item.p, elapsed, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'tree') {
+          drawCourtyardTree3D(item.data, item.p, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'flower') {
+          drawFlowerBed3D(item.data, item.p);
+        } else if (item.type === 'pearl') {
+          drawPearl3D(item.data, item.p, elapsed, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'player') {
+          drawPlayer3D(elapsed, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'jeweler') {
+          drawNPC3D('jeweler', 6.2, 5.2, elapsed, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'judge') {
+          drawNPC3D('judge', -6.2, -5.2, elapsed, sinY, cosY, sinP, cosP, focal);
+        } else if (item.type === 'chest') {
+          const s = item.p.scale;
+          ctx.fillStyle = '#92400e';
+          ctx.fillRect(item.p.x - 0.68 * s, item.p.y - 0.45 * s, 1.36 * s, 0.78 * s);
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(item.p.x - 0.68 * s, item.p.y - 0.12 * s, 1.36 * s, 0.15 * s);
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.arc(item.p.x, item.p.y - 0.05 * s, Math.max(2, 0.14 * s), 0, Math.PI * 2);
+          ctx.fill();
+        } else if (item.type === 'note') {
+          ctx.fillStyle = 'rgba(217, 119, 6, 0.82)';
+          ctx.font = `bold ${Math.max(12, Math.round(0.65 * item.p.scale))}px sans-serif`;
+          ctx.fillText(item.data.symbol, item.p.x, item.p.y);
+        } else if (item.type === 'sparkle') {
+          const alpha = 0.35 + Math.abs(Math.sin(elapsed * 2.5 + item.data.phase)) * 0.65;
+          ctx.fillStyle = `rgba(254, 240, 138, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(item.p.x, item.p.y, Math.max(1.8, 0.11 * item.p.scale), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // =========================================================
+    // ۱۰. پنل مشاور (رمز 1390 + جدول نمرات + خروجی اکسل CSV)
+    // =========================================================
+    const pinModal = document.getElementById('pin-modal');
+    const pinInput = document.getElementById('pin-input');
+    const pinError = document.getElementById('pin-error');
+    const dashModal = document.getElementById('dashboard-modal');
+
+    document.getElementById('open-counselor-btn').addEventListener('click', () => {
+      pinInput.value = '';
+      pinError.classList.add('hidden');
+      pinModal.classList.remove('hidden');
+      setTimeout(() => pinInput.focus(), 100);
+    });
+
+    document.getElementById('pin-cancel-btn').addEventListener('click', () => {
+      pinModal.classList.add('hidden');
+    });
+
+    function submitCounselorPin() {
+      if (pinInput.value.trim() === '1390') {
+        pinModal.classList.add('hidden');
+        renderDashboardTable();
+        dashModal.classList.remove('hidden');
+      } else {
+        pinError.classList.remove('hidden');
+        sfxWrong();
+      }
+    }
+
+    document.getElementById('pin-submit-btn').addEventListener('click', submitCounselorPin);
+    pinInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitCounselorPin();
+    });
+
+    document.getElementById('close-dashboard-btn').addEventListener('click', () => {
+      dashModal.classList.add('hidden');
+    });
+
+    function renderDashboardTable() {
+      const tbody = document.getElementById('dash-table-body');
+      const totalEl = document.getElementById('dash-total-count');
+      const avgEl = document.getElementById('dash-avg-score');
+
+      totalEl.textContent = toFaDigits(studentRecords.length);
+      if (studentRecords.length === 0) {
+        avgEl.textContent = '۰';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px; color:#0f766e; font-weight:700;">هنوز رکوردی ثبت نشده است.</td></tr>';
+        return;
+      }
+
+      const sumScore = studentRecords.reduce((acc, r) => acc + (Number(r.score) || 0), 0);
+      avgEl.textContent = toFaDigits((sumScore / studentRecords.length).toFixed(1));
+
+      tbody.innerHTML = studentRecords.map((r, i) => `
+        <tr>
+          <td style="font-weight:900; color:#0f766e;">${toFaDigits(i + 1)}</td>
+          <td style="font-weight:800;">${escapeHtml(r.name || '-')}</td>
+          <td>${escapeHtml(r.school || '-')}</td>
+          <td>${escapeHtml(r.grade || '-')}</td>
+          <td style="font-weight:700; color:#0d9488;">${toFaDigits(r.pearls ?? 0)} / ۷</td>
+          <td>
+            <span class="score-pill ${Number(r.score) >= 5 ? 'high' : 'mid'}">
+              ${toFaDigits(r.score ?? 0)} از ۷
+            </span>
+          </td>
+          <td style="font-size:12px; color:#4b5563;" dir="ltr">${escapeHtml(r.dateTime || '-')}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const headers = ['ردیف', 'نام دانش‌آموز', 'مدرسه', 'پایه', 'مرواریدهای پیدا شده', 'نمره مهارت (از ۷)', 'تاریخ و ساعت'];
+      const rows = studentRecords.map((r, i) => [
+        i + 1,
+        `"${(r.name || '').replace(/"/g, '""')}"`,
+        `"${(r.school || '').replace(/"/g, '""')}"`,
+        `"${(r.grade || '').replace(/"/g, '""')}"`,
+        r.pearls ?? 0,
+        r.score ?? 0,
+        `"${(r.dateTime || '').replace(/"/g, '""')}"`
+      ]);
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((row) => row.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'karnameh-javaherforosh-va-navazandeh.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    const confirmClearModal = document.getElementById('confirm-clear-modal');
+    document.getElementById('clear-data-btn').addEventListener('click', () => {
+      confirmClearModal.classList.remove('hidden');
+    });
+    document.getElementById('confirm-clear-no').addEventListener('click', () => {
+      confirmClearModal.classList.add('hidden');
+    });
+    document.getElementById('confirm-clear-yes').addEventListener('click', () => {
+      clearAllStudentRecords();
+      confirmClearModal.classList.add('hidden');
+    });
+
+    window.onload = function () {
+      loadLocalRecords();
+      requestAnimationFrame(gameLoop);
+    };
+  </script>
+</body>
+</html>
